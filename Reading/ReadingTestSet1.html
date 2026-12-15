@@ -3034,6 +3034,88 @@ function normalizeMalay(value) {
 
     let similarity = 0;
 
+    // ===== 特殊语音识别容错 =====
+
+// I：Chrome 可能将单独的字母 I 识别不稳定
+if (
+    answer === "i" &&
+    (cleanText === "i" || cleanText === "eye")
+) {
+    similarity = 1;
+}
+
+// o'clock：允许不同的识别形式
+if (
+    answer === "oclock" &&
+    ["oclock", "o clock", "clock"].includes(cleanText)
+) {
+    similarity = 1;
+}
+
+if (
+    answer === "verbs" &&
+    cleanText.includes("make sentences using the words")
+) {
+    similarity = 1;
+}
+
+if (
+    answer === "mum" &&
+    (cleanText === "mum" || cleanText === "mom")
+) {
+    similarity = 1;
+}
+
+if (
+    answer === "ten" &&
+    (cleanText === "ten" || cleanText === "10")
+) {
+    similarity = 1;
+}
+
+if (
+    answer === "grammar" &&
+    (cleanText === "grammar" || cleanText === "grandma")
+) {
+    similarity = 1;
+}
+
+if (
+    answer === "whose" &&
+    (cleanText === "whose" || cleanText === "who's")
+) {
+    similarity = 1;
+}
+
+if (
+    answer === "verbs" &&
+    (cleanText === "verbs" || cleanText === "word")
+) {
+    similarity = 1;
+}
+
+if (
+    answer === "verbs" &&
+    (cleanText === "verbs" || cleanText === "words")
+) {
+    similarity = 1;
+}
+
+if (
+    answer === "centre" &&
+    (cleanText === "centre" || cleanText === "center")
+) {
+    similarity = 1;
+}
+
+if (
+    answer === "mr" &&
+    (cleanText === "mr" || cleanText === "mister")
+) {
+    similarity = 1;
+}
+
+
     // 忽略空格，例如：
     // dikitar 和 di kitar 可以视为相同
     // alam sekitar 和 alamsekitar 可以视为相同
@@ -3087,6 +3169,15 @@ function normalizeMalay(value) {
             }
         }
     }
+
+    // ===== 特殊语音识别容错 =====
+// tick 经常被 Chrome 识别成 take
+if (
+    answer === "tick" &&
+    spokenTokens.some(token => token === "take")
+) {
+    similarity = 1;
+}
 
     // 更宽松的判断标准
     let threshold;
