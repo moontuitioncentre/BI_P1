@@ -3061,6 +3061,13 @@ if (
 }
 
 if (
+    answer === "ten" &&
+    cleanText.includes("i have ten books")
+) {
+    similarity = 1;
+}
+
+if (
     answer === "mum" &&
     (cleanText === "mum" || cleanText === "mom")
 ) {
